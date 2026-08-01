@@ -1,103 +1,55 @@
 import React from 'react';
-import styled from 'styled-components';
-
-const AboutContainer = styled.div`
-  padding: 4rem 2rem;
-  max-width: 1200px;
-  margin: 0 auto;
-`;
-
-const AboutTitle = styled.h1`
-  text-align: center;
-  color: #B9B28A;
-  margin-bottom: 3rem;
-  font-size: 2.5rem;
-`;
-
-const AboutContent = styled.div`
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
-  align-items: center;
-
-  @media (max-width: 768px) {
-    grid-template-columns: 1fr;
-  }
-`;
-
-const AboutImage = styled.img`
-  width: 100%;
-  border-radius: 10px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-`;
-
-const AboutText = styled.div`
-  h2 {
-    color: #B9B28A;
-    margin-bottom: 1.5rem;
-    font-size: 2rem;
-  }
-
-  p {
-    color: #666;
-    line-height: 1.8;
-    margin-bottom: 1.5rem;
-    font-size: 1.1rem;
-  }
-`;
-
-const ValuesList = styled.ul`
-  list-style: none;
-  padding: 0;
-  margin-top: 2rem;
-`;
-
-const ValueItem = styled.li`
-  display: flex;
-  align-items: center;
-  margin-bottom: 1rem;
-  color: #666;
-
-  &::before {
-    content: "•";
-    color: #8B0000;
-    font-weight: bold;
-    margin-right: 1rem;
-  }
-`;
+import { Link } from 'react-router-dom';
+import { restaurant } from '../data';
 
 function About() {
+  const highlights = [
+    restaurant.highlight_one,
+    restaurant.highlight_two,
+    restaurant.highlight_three,
+  ];
+
   return (
-    <AboutContainer>
-      <AboutTitle>About Hapag Halina</AboutTitle>
-      <AboutContent>
-        <AboutImage src="/about-restaurant.png" alt="Hapag Halina Restaurant" />
-        <AboutText>
-          <h2>Our Story</h2>
-          <p>
-            Hapag Halina was founded in 2010 with a simple mission: to bring the authentic
-            flavors of Filipino cuisine to our community. Our name, which means "Welcome to
-            the Table" in Filipino, reflects our commitment to creating a warm and welcoming
-            atmosphere where everyone can experience the rich culinary heritage of the
-            Philippines.
+    <div>
+      <div className="relative h-[40vh] min-h-[260px] overflow-hidden">
+        <img src={restaurant.image_url} alt="" className="w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-leaf-900/55" />
+        <div className="absolute inset-0 flex items-end">
+          <div className="max-w-6xl mx-auto w-full px-5 sm:px-8 pb-10 text-stone-soft">
+            <p className="text-xs uppercase tracking-[0.2em] text-mango-400 mb-2">Our Identity</p>
+            <h1 className="font-display text-4xl md:text-6xl">Restaurant Highlights</h1>
+          </div>
+        </div>
+      </div>
+
+      <div className="section-pad max-w-6xl mx-auto grid lg:grid-cols-2 gap-14">
+        <div>
+          <h2 className="font-display text-3xl text-leaf-800 mb-5">{restaurant.name}</h2>
+          <p className="text-mango-600 font-medium mb-6">{restaurant.tagline}</p>
+          <p className="text-leaf-700/85 leading-relaxed text-lg whitespace-pre-line">
+            {restaurant.story}
           </p>
-          <p>
-            Our chefs, trained in traditional Filipino cooking techniques, use only the
-            freshest ingredients to create dishes that honor our cultural roots while
-            embracing modern culinary innovation.
-          </p>
-          <h2>Our Values</h2>
-          <ValuesList>
-            <ValueItem>Authenticity in every dish we serve</ValueItem>
-            <ValueItem>Quality ingredients sourced locally when possible</ValueItem>
-            <ValueItem>Warm hospitality and excellent service</ValueItem>
-            <ValueItem>Preservation of Filipino culinary traditions</ValueItem>
-            <ValueItem>Creating memorable dining experiences</ValueItem>
-          </ValuesList>
-        </AboutText>
-      </AboutContent>
-    </AboutContainer>
+          <Link to="/visit" className="btn-primary mt-10 inline-flex">
+            Plan a visit
+          </Link>
+        </div>
+
+        <div>
+          <h3 className="font-display text-2xl text-leaf-800 mb-6">What we stand for</h3>
+          <ul className="space-y-6">
+            {highlights.map((item, index) => (
+              <li key={item} className="flex gap-5">
+                <span className="font-display text-3xl text-mango-500 leading-none">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <p className="text-lg text-leaf-800 leading-relaxed pt-1">{item}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
   );
 }
 
-export default About; 
+export default About;

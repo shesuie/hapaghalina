@@ -1,165 +1,122 @@
-import React from "react";
-import styled from "styled-components";
-import { Link } from "react-router-dom";
-
-const HeroSection = styled.section`
-  position: relative;
-  height: 100vh;
-  min-height: 800px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  color: white;
-
-  /* Beautiful dark overlay with subtle gold accent */
-  background:
-    linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.75)),
-    url("/hero-image.png") center/cover no-repeat fixed;
-
-  &::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(
-      circle at center,
-      rgba(185, 178, 138, 0.08) 0%,
-      transparent 70%
-    );
-    pointer-events: none;
-  }
-`;
-
-const HeroContent = styled.div`
-  position: relative;
-  z-index: 2;
-  max-width: 900px;
-  padding: 2rem;
-  text-align: center;
-`;
-
-const Subtitle = styled.p`
-  font-family: "Playfair Display", serif;
-  font-size: 1.4rem;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-  color: #d4c8a8;
-  margin-bottom: 1rem;
-  opacity: 0.9;
-`;
-
-const Title = styled.h1`
-  font-family: "Playfair Display", serif;
-  font-size: clamp(3.5rem, 8vw, 6.5rem);
-  font-weight: 700;
-  line-height: 1.1;
-  margin-bottom: 1.5rem;
-  color: #ede4c9;
-  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
-  letter-spacing: -2px;
-`;
-
-const Description = styled.p`
-  font-size: 1.35rem;
-  max-width: 680px;
-  margin: 0 auto 3rem;
-  line-height: 1.7;
-  color: rgba(255, 255, 255, 0.95);
-  font-weight: 300;
-`;
-
-const CTAButton = styled(Link)`
-  display: inline-block;
-  padding: 1.1rem 3rem;
-  background: transparent;
-  color: #ede4c9;
-  border: 2px solid #d4c8a8;
-  border-radius: 50px;
-  font-size: 1.15rem;
-  font-weight: 600;
-  text-decoration: none;
-  letter-spacing: 1px;
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  position: relative;
-  overflow: hidden;
-
-  &:hover {
-    background: #d4c8a8;
-    color: #1a1a1a;
-    transform: translateY(-3px);
-    box-shadow: 0 10px 30px rgba(212, 200, 168, 0.3);
-  }
-
-  &::after {
-    content: "";
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 40%;
-    height: 400%;
-    background: linear-gradient(
-      120deg,
-      transparent,
-      rgba(255, 255, 255, 0.4),
-      transparent
-    );
-    transform: skewX(-25deg);
-    transition: left 0.6s;
-  }
-
-  &:hover::after {
-    left: 150%;
-  }
-`;
-
-const ScrollIndicator = styled.div`
-  position: absolute;
-  bottom: 40px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  opacity: 0.7;
-  transition: opacity 0.3s;
-
-  &:hover {
-    opacity: 1;
-  }
-`;
-
-const ScrollText = styled.span`
-  font-size: 0.85rem;
-  letter-spacing: 2px;
-  color: #d4c8a8;
-`;
-
-const ScrollLine = styled.div`
-  width: 1px;
-  height: 60px;
-  background: linear-gradient(to bottom, transparent, #d4c8a8, transparent);
-`;
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { restaurant, featuredDishes, storiesByDate } from '../data';
+import DishCard from './DishCard';
+import StoryCard from './StoryCard';
 
 function Home() {
-  return (
-    <HeroSection>
-      <HeroContent>
-        <Subtitle>Manila • Since 2024</Subtitle>
-        <Title>Hapag Halina</Title>
-        <Description>
-          Where every plate tells a story. Experience the soul of Filipino
-          cuisine through modern interpretations of cherished family recipes in
-          an elegant setting.
-        </Description>
-        <CTAButton to="/menu">Explore Our Menu</CTAButton>
-      </HeroContent>
+  const dishes = featuredDishes.slice(0, 4);
+  const stories = storiesByDate.slice(0, 3);
 
-      <ScrollIndicator>
-        <ScrollText>SCROLL TO DISCOVER</ScrollText>
-        <ScrollLine />
-      </ScrollIndicator>
-    </HeroSection>
+  return (
+    <div>
+      <section className="relative min-h-[100svh] flex items-end md:items-center overflow-hidden text-stone-soft">
+        <img
+          src="/hero-image.png"
+          alt=""
+          className="absolute inset-0 w-full h-full object-cover animate-slow-zoom"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-leaf-900 via-leaf-900/70 to-leaf-900/35" />
+
+        <div className="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-8 pb-24 md:pb-0 pt-28">
+          <p className="animate-fade-up text-mango-400 text-sm uppercase tracking-[0.28em] mb-4">
+            Manila · Food Blog & Table
+          </p>
+          <h1 className="animate-fade-up-delay font-display text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-semibold leading-[0.95] max-w-3xl">
+            Hapag Halina
+          </h1>
+          <p className="animate-fade-up-late mt-6 text-lg md:text-xl text-stone-soft/90 max-w-xl leading-relaxed">
+            {restaurant.tagline}
+          </p>
+          <div className="animate-fade-up-late mt-10 flex flex-wrap gap-4">
+            <Link to="/dishes" className="btn-primary">
+              Explore Dishes
+            </Link>
+            <Link
+              to="/stories"
+              className="btn-ghost text-stone-soft border-stone-soft/50 hover:border-mango-400 hover:text-mango-400"
+            >
+              Read Stories
+            </Link>
+          </div>
+        </div>
+
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-scroll-pulse text-mango-400/80 text-xs tracking-[0.2em] uppercase">
+          Scroll
+        </div>
+      </section>
+
+      <section className="section-pad max-w-6xl mx-auto">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-12">
+          <div>
+            <p className="text-xs uppercase tracking-[0.2em] text-mango-600 mb-2">Featured Dishes</p>
+            <h2 className="font-display text-4xl md:text-5xl text-leaf-800">On the table</h2>
+          </div>
+          <Link to="/dishes" className="text-leaf-700 font-medium hover:text-mango-600 transition-colors">
+            View all dishes →
+          </Link>
+        </div>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+          {dishes.map((dish) => (
+            <DishCard key={dish.id} dish={dish} />
+          ))}
+        </div>
+      </section>
+
+      <section className="bg-leaf-800 text-stone-soft">
+        <div className="section-pad max-w-6xl mx-auto">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-12">
+            <div>
+              <p className="text-xs uppercase tracking-[0.2em] text-mango-400 mb-2">Food Stories</p>
+              <h2 className="font-display text-4xl md:text-5xl">From the kitchen notebook</h2>
+            </div>
+            <Link
+              to="/stories"
+              className="text-stone-soft/80 font-medium hover:text-mango-400 transition-colors"
+            >
+              All stories →
+            </Link>
+          </div>
+          <div className="grid md:grid-cols-3 gap-10">
+            {stories.map((story) => (
+              <StoryCard key={story.id} story={story} tone="dark" />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section-pad max-w-6xl mx-auto">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <div className="overflow-hidden">
+            <img
+              src={restaurant.image_url}
+              alt="Hapag Halina dining room"
+              className="w-full h-[420px] object-cover"
+            />
+          </div>
+          <div>
+            <p className="text-xs uppercase tracking-[0.2em] text-mango-600 mb-2">Restaurant Highlights</p>
+            <h2 className="font-display text-4xl md:text-5xl text-leaf-800 mb-6">More than a menu</h2>
+            <p className="text-leaf-700/80 leading-relaxed text-lg mb-8">
+              {restaurant.story.slice(0, 220)}…
+            </p>
+            <ul className="space-y-4 mb-10">
+              {[restaurant.highlight_one, restaurant.highlight_two, restaurant.highlight_three].map(
+                (item) => (
+                  <li key={item} className="flex gap-3 text-leaf-800">
+                    <span className="mt-2 h-1.5 w-1.5 rounded-full bg-mango-500 shrink-0" />
+                    <span className="leading-relaxed">{item}</span>
+                  </li>
+                )
+              )}
+            </ul>
+            <Link to="/about" className="btn-primary">
+              Our Highlights
+            </Link>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }
 

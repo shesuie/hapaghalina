@@ -5,7 +5,6 @@ A responsive Filipino food blog built with **React.js** and **Tailwind CSS** —
 ## Run locally
 
 ```bash
-cd hapaghalina
 npm install
 npm start
 ```
@@ -22,7 +21,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Content
 
-Blog content lives in [`hapaghalina/src/data.js`](hapaghalina/src/data.js). Edit that file to update dishes, stories, or restaurant info.
+Blog content lives in [`src/data.js`](src/data.js). Edit that file to update dishes, stories, or restaurant info.
 
 ## Tech stack
 
